@@ -1,9 +1,9 @@
-### Abstract
+# Abstract
 Photon pairs stemming from an annihilation event which undergo Compton scattering, are correlated in their azimuthal scattering angle. Within the Monte-Carlo framework Geant4 there is no model which takes into account the effects that quantum entanglement of annihilation photons has on Compton scattering. Thus, Geant4 simulations do not yield the theoretically predicted scattering angle correlation. Within this project, a model was developed in Geant4 to describe the Compton scattering of annihilation photon pairs accounting for their entanglement. This model was validated using a simple geometry, yielding a distribution of correlated scattering angles in agreement with the theoretical prediction. 
 
-# Scattering of coincident photons
+# 1 Scattering of coincident photons
 
-## Compton scattering
+## 1.1 Compton scattering
 
 Compton scattering consists of an elastic collision between an incident photon and a charged particle (usually an electron), resulting in the deflection of the photon by an angle $\theta$ from it's original direction and a decrease in energy of the photon. The energy difference is carried away by the recoiling charged particle.
 
@@ -23,7 +23,7 @@ The differential cross section is shown in figure \ref{fig:kleinNishina} for pho
 
 <img src="https://github.com/PaulHeyes/entanglement-in-geant4/assets/143719605/36526008-5468-42ab-8f73-56f46fd7c338" alt="Figure 1: Differential cross section for Compton scattering of 511 keV photons over the scattering angle θ." align="center" width=50% height=50%> 
 
-## Polarization of photons
+## 1.2 Polarization of photons
 
 Pair theory, as proposed by Dirac in 1930, predicts that a positron-electron annihilation pair have zero net angular momentum. In order to conserve angular momentum, the 511 keV photons that are produced in an annihilation event will have orthogonal linear polarisations, in addition to their opposite momentum.
 
@@ -53,7 +53,7 @@ IMAGE
 
 However, these theoretical predictions do not agree with experimental results. Measurements carried out by \cite{wu1950angular} resulted in an asymmetry ratio of 2.04 +/- 0.08 for a scattering angle of approximately 82°. Note, however, that this ratio does not represent the maximum possible value due to geometrical limitations. 
 
-## Quantum entanglement of photons
+## 1.3 Quantum entanglement of photons
 
 In the previous section the correlation between the azimuthal scattering angles of the two annihilation quanta was calculated describing each photon by a wave function, respectively, with the boundary condition of orthogonal polarization. Such a description is valid for individual photons with known polarization. In the case of an annihilation, however, the polarization of both photons is not known (while the condition of conservation of net angular momentum holds). Thus, the quantum state of the two individual annihilation photons cannot be described independently. They can only correctly be described by a wave function that is a superposition of the states of the individual particles within the quantum entangled system, i.e., (\citep{harpen2004positronium}),
 
@@ -79,7 +79,7 @@ In practice, most detector designs will not yield a high scattering angle resolu
 
 TABLE
 
-# Geant4
+# 2 Geant4
 
 Geant4 (GEometry ANd Tracking) is a platform for simulating the passage of particles through matter using Monte Carlo (MC) methods. MC methods describe the numerical solution of an underlying problem by random sampling over a large number of repititions. Originally developed for high energy physics, the applications of Geant4 include accelerator, nuclear, space and medical physics. 
 
@@ -98,13 +98,13 @@ The entire geometry of the simulation is defined by the user in _G4VUserDetector
 
 Further base classes exist, from which the user may optionally derive their own user classes. _G4UserRunAction_ and _G4UserEventAction_ are typically used for analysis after a run and after each event, respectively. Information about a track and a step may be extracted using _G4UserTrackingAction_ and _G4UserSteppingAction_, respectively. Typically multiple tracks are created within one event and processed in succession. Within _G4UserStackingAction_, the user may prioritize, postpone or kill a track. 
 
-# Implementation of QE in Geant4
+# 3 Implementation of QE in Geant4
 
 Geant4 is designed to simulate particles in succession, their interactions being independent of previously simulated particles. On an application level, including quantum entanglement is inherently not possible. Hence, small changes to allow for the desired correlations were made on a developer level, i.e., by altering the Geant4 kernel. 
 
-A new physics model was created to correctly handle Compton scattering of an entangled photon pair (section \ref{subsec:QEmodel}). In contrast to typical Geant4 physics models, the model implemented here is not independent of the application design, which becomes more apparent in section \ref{subsec:validation}.
+A new physics model was created to correctly handle Compton scattering of an entangled photon pair ([section 3.1](https://github.com/PaulHeyes/entanglement-in-geant4/wiki#quantum-entangled-compton-scattering-model)). In contrast to typical Geant4 physics models, the model implemented here is not independent of the application design, which becomes more apparent in [section 3.2](https://github.com/PaulHeyes/entanglement-in-geant4/wiki/Home/_edit#32-validation-of-the-model).
 
-## Quantum entangled Compton scattering model
+## 3.1 Quantum entangled Compton scattering model
 In order to distinguish between ordinary gamma particles, and those correlated to each other, a new particle type _QEgamma_ was defined. Apart from the name, this particle is identical to the standard _gamma_ particle type.
 
 The physics of interest already included in the Geant4 framework are contained in the _EmLivermorePolarizedPhysics_ class, which consists of low-energy electromagnetic models describing the interactions of electrons and photons with matter down to about 250 eV, including models for polarized photons (\cite{collaboration2016physics}). 
@@ -132,7 +132,7 @@ For both first and second _QEgamma_ particle, the change of energy, direction an
 
 The created _QEComptonModel_ describes the way an interaction, in this case Compton scattering of quantum entangled photon pairs, is to be processed by Geant4. A physics list based on that of _EmLivermorePolarizedPhysics_ was introduced to encompass the 'special' Compton scattering of the _QEgamma_ particle type. The _QEgamma_ was added to the constructed particles, and the _QEComptonModel_ was registered as the specific model for the _G4ComptonScattering_ process in the case of _QEgammas_. The physics models for processes of other particles (most notably the _gamma_), were handled identically as in the _EmLivermorePolarizedPhysics_ list. A small change was further necessary in the class _G4ComptonScattering_, namely, the applicability of the process was extended from solely particles of type _gamma_ to _QEgamma_ in addition. 
 
-## Validation of the model
+## 3.2 Validation of the model
 
 For validation of the implemented entanglement only a simple detector geometry is needed. Most experimental setups for measuring the correlation of annihilation photons consist of two scatterers on opposite sides of the radiation source, and detectors around the scatterers for measurement of the angular distribution of scattered photons. In Geant4, scattering and detection of particles can be done by the same element, i.e., the scatterers may simultaneously be used as detectors. Hence, two cylindrical volumes made of sodium iodide (NaI), with a height of 50 cm and radius of 30 cm, were placed at opposite sides of the primary-source, both at an arbitrary distance of 25 cm from it. Such a large volume was chosen so that no photon would pass through without scattering. A sensitive detector was attached to each of these volumes, returning the position and momentum of both the _PreStepPoint_ and _PostStepPoint_ of hits, that were recorded in the volume. The world volume was filled with vacuum (_G4\_GALACTIC_) to suppress any scattering other than in the detectors. 
 
@@ -147,10 +147,10 @@ A differentiation between first and second annihilation photon was made here as 
 
 Two simulations as described were run, once using primaries of the _QEgamma_ particle type, and once the generic Geant4 _gamma_ type. Thus, one case tested the created entangled Compton scattering, while the other lead to results obtained using the conventional Geant4 Compton scattering. In both cases sampling of the energy of the scattered photon was prohibited. Instead, the energy was set to a constant value resulting in a constant polar angle \footnote{This required a minor temporary change in the _G4LivermorePolarizedComptonModel_. Other than that, this class was not altered.}. This was done due to poor computational power and larger interest in specific cases, such as $\theta_{1} = \theta_{2} = 82°$, yielding the largest asymmetry ratio.
 
-# Results
+# 4 Results
 
 Figure \ref{fig:simValid} shows histograms of the simulated $\Delta\phi$ normalized to $\Delta\phi = 0$, obtained using the _QEComptonModel_ and the _G4LivermorePolarizedComptonModel_, respectively, for the case of identical polar scattering angles of 82°. Both simulations consisted of \num{5e4} annihilation events. The analytical distribution, equation \ref{eq:doubleDiffCross} normalized to $\Delta\phi = 0$, is included too. 
-In agreement with the theory introduced in section \ref{sec:ComptonScatter}, the _G4LivermorePolarizedComptonModel_ yields a maximal asymmetry ratio of approximately 1.5, while the _QEComptonModel_ yields roughly 2.8.
+In agreement with the theory introduced in [section 1](https://github.com/PaulHeyes/entanglement-in-geant4/wiki/Home/_edit#1-scattering-of-coincident-photons), the _G4LivermorePolarizedComptonModel_ yields a maximal asymmetry ratio of approximately 1.5, while the _QEComptonModel_ yields roughly 2.8.
 
 <img src="https://github.com/PaulHeyes/entanglement-in-geant4/assets/143719605/acaeea06-d4d9-4b8d-bdc5-7d7ec8d93cc3" alt="Figure 7: Number of annihilation photon pairs yielding a difference in azimuthal scattering angle of $\Delta\phi$ in relation to $\Delta\phi = 0$ for polar scattering angles of 82°, simulated using the _QEComptonModel_ (denoted $Sim. \ KN_{QE}$) and the _G4LivermorePolarizedComptonModel_ ($Sim. \ KN_{pol}$), including the theoretical prediction for the quantum entangled case." align="center" width=50% height=50%> 
 
@@ -159,9 +159,9 @@ In figure \ref{fig:simValid2} $\Delta\phi$ normalized to $\Delta\phi = 0$, simul
 
 <img src="https://github.com/PaulHeyes/entanglement-in-geant4/assets/143719605/7219f761-0dbc-416f-86df-c1f50fe3d537" alt="Figure 8: Number of annihilation photon pairs yielding a difference in azimuthal scattering angle of $\Delta\phi$ in relation to $\Delta\phi = 0$ for different polar scattering angles simulated using the _QEComptonModel_, including the theoretical prediction." align="center" width=50% height=50%> 
 
-# Discussion
+# 5 Discussion
 
-The quantum entangled Compton scattering model was developed with the aim of versatility while keeping the changes to the Geant4 kernel to a minimum, such that any loss of compatibility with future Geant4 releases is reduced. As shown in section \ref{sec:results}, the model succesfully reproduces the theoretically predicted distribution of $\Delta\phi$ for various scattering angles $\theta_{1}$ and $\theta_{2}$. 
+The quantum entangled Compton scattering model was developed with the aim of versatility while keeping the changes to the Geant4 kernel to a minimum, such that any loss of compatibility with future Geant4 releases is reduced. As shown in [section 4](https://github.com/PaulHeyes/entanglement-in-geant4/wiki/Home/_edit#4-results), the model succesfully reproduces the theoretically predicted distribution of $\Delta\phi$ for various scattering angles $\theta_{1}$ and $\theta_{2}$. 
 
 Validation was performed by direct simulation of entangled gammas. The possibility of applying the same model to simulated annihilation processes was kept in mind during development. In theory, this is as simple as replacing the two secondary _gammas_ in the annihilation model with _QEgammas_ and setting the external variables accordingly (i.e., setting the scattering angles to zero and defining the angle of relative polarization within the annihilation model), with the caveat that these particles are taken care of immediately, so there is no ambiguity concerning the entangled annihilation partners in the event of multiple annihilations. 
 This emphasizes the main disadvantage of this implementation of QE in Geant4, in that the user must generally take extra caution that the external variables are set correctly and the particles are stacked in such a way that each annihilation pair has a well-defined set of correlated variables. Further noteworthy points in this context are the track and parent ID. The _QEgamma_ particle type is killed within the QE Compton model, and subsequently replaced by the scattered photon of type _gamma_, thus creating a new track with different track and parent ID. For example, in the case of the initial _QEgamma_ being a primary particle, the scattered gamma would lose this property, in contrast to all other Compton scattering models in Geant4. 
