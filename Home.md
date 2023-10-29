@@ -159,6 +159,12 @@ In figure \ref{fig:simValid2} $\Delta\phi$ normalized to $\Delta\phi = 0$, simul
 
 <img src="https://github.com/PaulHeyes/entanglement-in-geant4/assets/143719605/7219f761-0dbc-416f-86df-c1f50fe3d537" alt="Figure 8: Number of annihilation photon pairs yielding a difference in azimuthal scattering angle of $\Delta\phi$ in relation to $\Delta\phi = 0$ for different polar scattering angles simulated using the _QEComptonModel_, including the theoretical prediction." align="center" width=50% height=50%> 
 
+<figure>
+  <img src="https://github.com/PaulHeyes/entanglement-in-geant4/assets/143719605/7219f761-0dbc-416f-86df-c1f50fe3d537" alt="Figure 8: Number of annihilation photon pairs yielding a difference in azimuthal scattering angle of $\Delta\phi$ in relation to $\Delta\phi = 0$ for different polar scattering angles simulated using the _QEComptonModel_, including the theoretical prediction." align="center" width=50% height=50%> 
+  <figcaption>Figure 8: Number of annihilation photon pairs yielding a difference in azimuthal scattering angle of $\Delta\phi$ in relation to $\Delta\phi = 0$ for different polar scattering angles simulated using the _QEComptonModel_, including the theoretical prediction.</figcaption>
+</figure>
+
+
 # 5 Discussion
 
 The quantum entangled Compton scattering model was developed with the aim of versatility while keeping the changes to the Geant4 kernel to a minimum, such that any loss of compatibility with future Geant4 releases is reduced. As shown in [section 4](https://github.com/PaulHeyes/entanglement-in-geant4/wiki/Home/_edit#4-results), the model succesfully reproduces the theoretically predicted distribution of $\Delta\phi$ for various scattering angles $\theta_{1}$ and $\theta_{2}$. 
