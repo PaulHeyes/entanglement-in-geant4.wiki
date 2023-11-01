@@ -1,6 +1,7 @@
 # Abstract
 Photon pairs stemming from an annihilation event which undergo Compton scattering, are correlated in their azimuthal scattering angle. Within the Monte-Carlo framework Geant4 there is no model which takes into account the effects that quantum entanglement of annihilation photons has on Compton scattering. Thus, Geant4 simulations do not yield the theoretically predicted scattering angle correlation. Within this project, a model was developed in Geant4 to describe the Compton scattering of annihilation photon pairs accounting for their entanglement. This model was validated using a simple geometry, yielding a distribution of correlated scattering angles in agreement with the theoretical prediction. 
 
+
 # 1 Scattering of coincident photons
 
 ## 1.1 Compton scattering
@@ -21,7 +22,10 @@ $$\frac{d\sigma}{d\Omega} = \frac{r_{e}^2}{2} \frac{1}{\left[ 1+\gamma (1-\cos \
 
 The differential cross section is shown in figure \ref{fig:kleinNishina} for photons of 511 keV, i.e., for the case that $\gamma$ equals unity. For unpolarized photons, scattering over the azimuthal angle has unifrom probability. 
 
+<p align="center">
 <img src="https://github.com/PaulHeyes/entanglement-in-geant4/assets/143719605/36526008-5468-42ab-8f73-56f46fd7c338" alt="Figure 1: Differential cross section for Compton scattering of 511 keV photons over the scattering angle θ." align="center" width=50% height=50%> 
+</p>
+
 
 ## 1.2 Polarization of photons
 
@@ -41,7 +45,9 @@ where $\phi$ is the angle between the plane of scattering and the direction of p
 
 The shape of this cross-section is shown in figure \ref{fig:kleinNishinaPol}. The dependence on the polar scattering angle $\theta$ remains similar to the unpolarized case. However, there is a higher probability for linear polarized photons to scatter at a 90° azimuthal angle with respect to the polarization vector of the incident photon.
 
+<p align="center">
 IMAGE
+</p>
 
 This dependency on polarization is valid for a single photon with linear polarization. In itself, this result is not very useful considering an incident photon with a random direction of polarization, which results in a likewise random azimuthal angle. However, due to the correlated polarization between the two annihilation photons, the azimuthal scattering angles also exhibit a correlation. 
 
@@ -49,7 +55,9 @@ Considering the intitial 90° seperation between the polarisation of the two ann
 
 Figure \ref{fig:asymmetryRatios_polVsQE} shows the asymmetry ratio $\rho = \frac{N_{\Delta\phi=\pi/2}}{N_{\Delta\phi=0}}$, the ratio between coincidences scattered with 90° seperation and 0° separation in the azimuthal angle of the scattered annihilation photons. $\rho$ is plotted with respect to the polar angle $\theta = \theta_{1} = \theta_{2}$, for the case that both photons are scattered under the same polar angle. The maximal asymmetry ratio of $\rho = 1.63$ is found at a polar angle of $\theta = 82°$.
 
+<p align="center">
 IMAGE
+</p>
 
 However, these theoretical predictions do not agree with experimental results. Measurements carried out by [Wu and Shaknov [1950]](https://github.com/PaulHeyes/entanglement-in-geant4/wiki#bibliography) resulted in an asymmetry ratio of 2.04 +/- 0.08 for a scattering angle of approximately 82°. Note, however, that this ratio does not represent the maximum possible value due to geometrical limitations. 
 
@@ -71,13 +79,23 @@ The asymmetry ratio emerging from equation 7 is also shown in figure \ref{fig:as
 
 Figure \ref{fig:asymmetryRatioQE} shows the asymmetry ratio as a function of both $\theta_{1}$ and $\theta_{2}$. For different polar scattering angles, i.e., $\theta_{1} \neq \theta_{2}$, $\rho$ remains larger than 1.5 for any angles $\theta_{1}$ and $\theta_{2}$ between roughly 54° and 112°. Assymetry ratios larger than 2 are found for $\theta_{i}$ between 62° and 100°, and larger than 2.5 between 72° and 92°.
 
+<p align="center">
 IMAGE
+</p>
 
 Figure \ref{fig:kleinNishinaQE} shows the probability distribution for both scattered photons to have a seperation $\Delta\phi$ in azimuthal angle at identical polar angles, i.e., the normalized equation 7 for $\theta = \theta_{1} = \theta_{2}$. Scattering at small polar angles is almost an order of magnitude more probable than at polar angles for which the effects of the azimuthal seperation become relevant. Scattering for which $\rho > 1.5$ around $54° < \theta_{i} < 112°$ only makes up approximately 13.4\% of all Compton double-scattering events. 
 
-In practice, most detector designs will not yield a high scattering angle resolution. The probabilities calculated for a couple of scattering angle intervals are given in table \ref{tab:dPhiProb}. The probability for obtaining a $\Delta\phi$ of $90° \pm 45°$, $90° \pm 15°$ and $0° \pm 15°$ are given for polar scattering angle intervals of different magnitude centered around 90°. While not explicitly added, the same probabilites apply for $\Delta\phi + 180°$ due to the symmetry of the Klein-Nishina equation. 
+In practice, most detector designs will not yield a high scattering angle resolution. The probabilities calculated for a couple of scattering angle intervals are given in table 1. The probability for obtaining a $\Delta\phi$ of $90° \pm 45°$, $90° \pm 15°$ and $0° \pm 15°$ are given for polar scattering angle intervals of different magnitude centered around 90°. While not explicitly added, the same probabilites apply for $\Delta\phi + 180°$ due to the symmetry of the Klein-Nishina equation. 
 
-TABLE
+<p align="center">
+Table 1: Scattering probability for specific $\theta$ and $\Delta\Phi$ intervals.
+|                       |$P_{\Delta\Phi=90°\pm45°}$|$P_{\Delta\Phi=90°\pm15°}$|$P_{\Delta\Phi=0°\pm15°}$|
+|---                    |---                       |---                       |---                      |                 
+|$30°<\theta_{i}<150°$  |55                        |19                        |14                       |
+|$45°<\theta_{i}<135°$  |58                        |20.5                      |12.5                     |
+|$75°<\theta_{i}<105°$  |63.5                      |23.5                      |10                       |
+</p>
+
 
 # 2 Geant4
 
@@ -85,7 +103,9 @@ Geant4 (GEometry ANd Tracking) is a platform for simulating the passage of parti
 
 In Geant4 primary and secondary particles are tracked through a user-specified geometry until zero kinetic energy, where the production of secondary particles can be prevented or multiplied by a cut off value in terms of residual range (production cut). The interactions along the particle track are governed by the user-selected physics model, on which the simulation results are consequently strongly dependent. The workflow of Geant4 is outlined in figure \ref{fig:geant4Workflow}. 
 
+<p align="center">
 <img src="https://github.com/PaulHeyes/entanglement-in-geant4/assets/143719605/e9f2835b-d410-48b6-b4b1-3a8af2e5f866" alt="Figure 5: Diagram of the rough workflow and main classes of the Geant4 toolkit. Image amended from [Banerjee [2013]](https://github.com/PaulHeyes/entanglement-in-geant4/wiki#bibliography)">
+</p>
 
 In Geant4, a single simulation corresponds to a run, consisting of multiple events, during which the physics and detector geometry are not changed. Each event within a run consists of a primary particle and all the consequences due to interactions of this particle, for example changes to the primary particle itself and generation of secondary particles. Each individual particle travelling through the geometry is described by a track, which stores the particle's position and geometrical information. The associated class has further access to static (e.g. mass, charge) and dynamic (e.g. energy, momentum direction, polarization) particle information. The track does not record the particle's past, it only stores the physical quantities of the current instance, which are updated by steps. Steps are the smallest unit describing the particles passage through matter. A step consists of two points, a _PreStepPoint_ and a _PostStepPoint_, from which the delta information may be extracted. 
 
@@ -136,7 +156,7 @@ The created _QEComptonModel_ describes the way an interaction, in this case Comp
 
 For validation of the implemented entanglement only a simple detector geometry is needed. Most experimental setups for measuring the correlation of annihilation photons consist of two scatterers on opposite sides of the radiation source, and detectors around the scatterers for measurement of the angular distribution of scattered photons. In Geant4, scattering and detection of particles can be done by the same element, i.e., the scatterers may simultaneously be used as detectors. Hence, two cylindrical volumes made of sodium iodide (NaI), with a height of 50 cm and radius of 30 cm, were placed at opposite sides of the primary-source, both at an arbitrary distance of 25 cm from it. Such a large volume was chosen so that no photon would pass through without scattering. A sensitive detector was attached to each of these volumes, returning the position and momentum of both the _PreStepPoint_ and _PostStepPoint_ of hits, that were recorded in the volume. The world volume was filled with vacuum (_G4\_GALACTIC_) to suppress any scattering other than in the detectors. 
 
-For the sake of simplification it was decided to directly generate pseudo annihilation photons, rather than generating positrons which would then lead to annihilations. For this purpose the _G4RunManager_ was adapted such, that for every event in the run an additional second event is was started, corresponding to the two pseudo-annihilation photons \footnote{The number of events per run specified by the user thus corresponds to the number of virtual annihilations.}. These were tied to two different primary generators (derived from the _G4VUserPrimaryGenerator_ class), creating photons of 511 keV, with momenta in opposite directions toward the center of the detectors, and orthogonal polarization. 
+For the sake of simplification it was decided to directly generate pseudo annihilation photons, rather than generating positrons which would then lead to annihilations. For this purpose the _G4RunManager_ was adapted such, that for every event in the run an additional second event is was started, corresponding to the two pseudo-annihilation photons (the number of events per run specified by the user thus corresponds to the number of virtual annihilations). These were tied to two different primary generators (derived from the _G4VUserPrimaryGenerator_ class), creating photons of 511 keV, with momenta in opposite directions toward the center of the detectors, and orthogonal polarization. 
 
 Within the event loop, the external variables were set to zero before every two correlated events. The orientation of the polarization of the second photon in relation to the first, $\phi_{pol}$, was passed on to the corresponding external variable when the second photon's polarization is set.
 
@@ -145,24 +165,27 @@ The designed physics list as introduced in the previous section, was used. Howev
 The scattering angles were extracted from the hits collection within the method _EndOfEventAction_ of the class _EventAction_. The only particles that were tracked were photons, therefore the hits could be directly associated with these particles of interest. From the first and second hit, the initial and scattering directions were obtained, from which the scattering angles were calculated and saved in histograms with bin sizes of 1° (which were previously initialised in the _RunAction_ class). 
 A differentiation between first and second annihilation photon was made here as well. Since each primary particle is tied to an event identified by an event number, the respective photons could be distinguished by even and uneven event numbers. For every first photon the azimuthal scattering angle was saved in another external variable, which was then used to calculate the difference between both scattering angles for the following second photon. The obtained $\Delta\phi$ was also saved in a histogram. 
 
-Two simulations as described were run, once using primaries of the _QEgamma_ particle type, and once the generic Geant4 _gamma_ type. Thus, one case tested the created entangled Compton scattering, while the other lead to results obtained using the conventional Geant4 Compton scattering. In both cases sampling of the energy of the scattered photon was prohibited. Instead, the energy was set to a constant value resulting in a constant polar angle \footnote{This required a minor temporary change in the _G4LivermorePolarizedComptonModel_. Other than that, this class was not altered.}. This was done due to poor computational power and larger interest in specific cases, such as $\theta_{1} = \theta_{2} = 82°$, yielding the largest asymmetry ratio.
+Two simulations as described were run, once using primaries of the _QEgamma_ particle type, and once the generic Geant4 _gamma_ type. Thus, one case tested the created entangled Compton scattering, while the other lead to results obtained using the conventional Geant4 Compton scattering. In both cases sampling of the energy of the scattered photon was prohibited. Instead, the energy was set to a constant value resulting in a constant polar angle (this required a minor temporary change in the _G4LivermorePolarizedComptonModel_; other than that, this class was not altered). This was done due to poor computational power and larger interest in specific cases, such as $\theta_{1} = \theta_{2} = 82°$, yielding the largest asymmetry ratio.
+
 
 # 4 Results
 
 Figure \ref{fig:simValid} shows histograms of the simulated $\Delta\phi$ normalized to $\Delta\phi = 0$, obtained using the _QEComptonModel_ and the _G4LivermorePolarizedComptonModel_, respectively, for the case of identical polar scattering angles of 82°. Both simulations consisted of \num{5e4} annihilation events. The analytical distribution, equation 7 normalized to $\Delta\phi = 0$, is included too. 
 In agreement with the theory introduced in [section 1](https://github.com/PaulHeyes/entanglement-in-geant4/wiki#1-scattering-of-coincident-photons), the _G4LivermorePolarizedComptonModel_ yields a maximal asymmetry ratio of approximately 1.5, while the _QEComptonModel_ yields roughly 2.8.
 
-<img src="https://github.com/PaulHeyes/entanglement-in-geant4/assets/143719605/acaeea06-d4d9-4b8d-bdc5-7d7ec8d93cc3" alt="Figure 7: Number of annihilation photon pairs yielding a difference in azimuthal scattering angle of $\Delta\phi$ in relation to $\Delta\phi = 0$ for polar scattering angles of 82°, simulated using the _QEComptonModel_ (denoted $Sim. \ KN_{QE}$) and the _G4LivermorePolarizedComptonModel_ ($Sim. \ KN_{pol}$), including the theoretical prediction for the quantum entangled case." align="center" width=50% height=50%> 
+<p align="center">
+<img src="https://github.com/PaulHeyes/entanglement-in-geant4/assets/143719605/acaeea06-d4d9-4b8d-bdc5-7d7ec8d93cc3" alt="Figure 6: Number of annihilation photon pairs yielding a difference in azimuthal scattering angle of $\Delta\phi$ in relation to $\Delta\phi = 0$ for polar scattering angles of 82°, simulated using the _QEComptonModel_ (denoted $Sim. \ KN_{QE}$) and the _G4LivermorePolarizedComptonModel_ ($Sim. \ KN_{pol}$), including the theoretical prediction for the quantum entangled case." align="center" width=50% height=50%> 
+<figcaption>Figure 6: Number of annihilation photon pairs yielding a difference in azimuthal scattering angle of $\Delta\phi$ in relation to $\Delta\phi = 0$ for polar scattering angles of 82°, simulated using the _QEComptonModel_ (denoted $Sim. \ KN_{QE}$) and the _G4LivermorePolarizedComptonModel_ ($Sim. \ KN_{pol}$), including the theoretical prediction for the quantum entangled case.</figcaption>
+</p>
 
 
 In figure \ref{fig:simValid2} $\Delta\phi$ normalized to $\Delta\phi = 0$, simulated using the _QEComptonModel_ and calculated analytically, is shown for various polar scattering angle scenarious. The MC simulation meets the theoretical prediction to a satisfactory degree for all tested angles, for the cases of $\theta_{1} = \theta_{2}$ and $\theta_{1} \neq \theta_{2}$. 
 
-<img src="https://github.com/PaulHeyes/entanglement-in-geant4/assets/143719605/7219f761-0dbc-416f-86df-c1f50fe3d537" alt="Figure 8: Number of annihilation photon pairs yielding a difference in azimuthal scattering angle of $\Delta\phi$ in relation to $\Delta\phi = 0$ for different polar scattering angles simulated using the _QEComptonModel_, including the theoretical prediction." align="center" width=50% height=50%> 
+<p align="center">
+<img src="https://github.com/PaulHeyes/entanglement-in-geant4/assets/143719605/7219f761-0dbc-416f-86df-c1f50fe3d537" alt="Figure 7: Number of annihilation photon pairs yielding a difference in azimuthal scattering angle of $\Delta\phi$ in relation to $\Delta\phi = 0$ for different polar scattering angles simulated using the _QEComptonModel_, including the theoretical prediction." align="center" width=50% height=50%> 
 
-<figure>
-  <img src="https://github.com/PaulHeyes/entanglement-in-geant4/assets/143719605/7219f761-0dbc-416f-86df-c1f50fe3d537" alt="Figure 8: Number of annihilation photon pairs yielding a difference in azimuthal scattering angle of $\Delta\phi$ in relation to $\Delta\phi = 0$ for different polar scattering angles simulated using the _QEComptonModel_, including the theoretical prediction." align="center" width=50% height=50%> 
-  <figcaption>Figure 8: Number of annihilation photon pairs yielding a difference in azimuthal scattering angle of $\Delta\phi$ in relation to $\Delta\phi = 0$ for different polar scattering angles simulated using the _QEComptonModel_, including the theoretical prediction.</figcaption>
-</figure>
+<figcaption>Figure 7: Number of annihilation photon pairs yielding a difference in azimuthal scattering angle of $\Delta\phi$ in relation to $\Delta\phi = 0$ for different polar scattering angles simulated using the _QEComptonModel_, including the theoretical prediction.</figcaption>
+</p>
 
 
 # 5 Discussion
