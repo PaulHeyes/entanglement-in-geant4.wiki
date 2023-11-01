@@ -9,15 +9,15 @@ Compton scattering consists of an elastic collision between an incident photon a
 
 The differential cross section of photons undergoing Compton scattering on an electron is given by the Klein-Nishina formula
 
-$$\frac{d\sigma}{d\Omega} = \frac{r_{e}^2}{2} \left( \frac{E_{f}}{E_{i}} \right)^{2} \left[ \frac{E_{f}}{E_{i}} + \frac{E_{i}}{E_{f}} -\sin^{2} \theta \right],$$
+$$\frac{d\sigma}{d\Omega} = \frac{r_{e}^2}{2} \left( \frac{E_{f}}{E_{i}} \right)^{2} \left[ \frac{E_{f}}{E_{i}} + \frac{E_{i}}{E_{f}} -\sin^{2} \theta \right], \tag{1}$$ 
 
 where $r_{e}$ is the classical electron radius, $E_{i}$ and $E_{f}$ are the energies of incident and scattered photon, respectively, and $\theta$ is the scattering angle. The energy of the scattered photon depends on the incident energy and the scattering angle
 
-$$\frac{E_{f}}{E_{i}} = \frac{1}{1+\gamma (1-\cos \theta)},$$
+$$\frac{E_{f}}{E_{i}} = \frac{1}{1+\gamma (1-\cos \theta)},\tag{2}$$
 
 where $\gamma = \frac{E_{i}}{m_{e}c^{2}}$ is the ratio of incident energy of the photon and the rest energy of the electron $m_{e}c^{2}$. Thus, the Klein-Nishina differential cross-section can be rewritten as a function of $\gamma$ and $\theta$
 
-$$\frac{d\sigma}{d\Omega} = \frac{r_{e}^2}{2} \frac{1}{\left[ 1+\gamma (1-\cos \theta)  \right]^{2}} \left( 1+\cos^{2} \theta +  \frac{\gamma^{2} (1-\cos \theta)^{2}}{1+\gamma (1-\cos \theta)} \right).$$
+$$\frac{d\sigma}{d\Omega} = \frac{r_{e}^2}{2} \frac{1}{\left[ 1+\gamma (1-\cos \theta)  \right]^{2}} \left( 1+\cos^{2} \theta +  \frac{\gamma^{2} (1-\cos \theta)^{2}}{1+\gamma (1-\cos \theta)} \right). \tag{3}$$
 
 The differential cross section is shown in figure \ref{fig:kleinNishina} for photons of 511 keV, i.e., for the case that $\gamma$ equals unity. For unpolarized photons, scattering over the azimuthal angle has unifrom probability. 
 
@@ -29,13 +29,13 @@ Pair theory, as proposed by Dirac in 1930, predicts that a positron-electron ann
 
 A photon with definite momentum and polarization is in a pure quantum state and can be described completely in terms of a wavefunction ([Harpen, 2004](https://github.com/PaulHeyes/entanglement-in-geant4/wiki#bibliography)),
 
-$$\ket{\Psi} = e^{i(\mathbf{k \cdot r}-\omega t)}\ket{\mathbf{\hat{\mathbf{\epsilon}}}},$$
+$$\ket{\Psi} = e^{i(\mathbf{k \cdot r}-\omega t)}\ket{\mathbf{\hat{\mathbf{\epsilon}}}}, \tag{4}$$
 
 where $\mathbf{k}$ is the momentum, $\mathbf{r}$ is the position, $\omega$ is the frequency, $t$ is the time and $\mathbf{\hat{\mathbf{\epsilon}}}$ is the polarization vector. 
 
 The Klein-Nishina equation was adapted to account for polarized photons ([Heitler, 1984](https://github.com/PaulHeyes/entanglement-in-geant4/wiki#bibliography)), yielding
 
-$$\frac{d\sigma}{d\Omega} = \frac{r_{e}^2}{2} \left( \frac{E_{f}}{E_{i}} \right)^{2} \left[ \frac{E_{f}}{E_{i}} + \frac{E_{i}}{E_{f}} -2\sin^{2} \theta \cos^{2} \phi \right],$$
+$$\frac{d\sigma}{d\Omega} = \frac{r_{e}^2}{2} \left( \frac{E_{f}}{E_{i}} \right)^{2} \left[ \frac{E_{f}}{E_{i}} + \frac{E_{i}}{E_{f}} -2\sin^{2} \theta \cos^{2} \phi \right], \tag{5}$$
 
 where $\phi$ is the angle between the plane of scattering and the direction of polarization of the incident photon.
 
@@ -57,23 +57,23 @@ However, these theoretical predictions do not agree with experimental results. M
 
 In the previous section the correlation between the azimuthal scattering angles of the two annihilation quanta was calculated describing each photon by a wave function, respectively, with the boundary condition of orthogonal polarization. Such a description is valid for individual photons with known polarization. In the case of an annihilation, however, the polarization of both photons is not known (while the condition of conservation of net angular momentum holds). Thus, the quantum state of the two individual annihilation photons cannot be described independently. They can only correctly be described by a wave function that is a superposition of the states of the individual particles within the quantum entangled system, i.e., ([Harpen, 2004](https://github.com/PaulHeyes/entanglement-in-geant4/wiki#bibliography)),
 
-$$\ket{\Psi_{pair}} = \frac{1}{\sqrt{2}} \left[\ket{\hat{\epsilon_{a}}(1)} \ket{\hat{\epsilon_{b}}(2)} - \ket{\hat{\epsilon_{b}}(1)} \ket{\hat{\epsilon_{a}}(2)} \right] \times \left[ e^{i(\mathbf{k \cdot r}-2\omega t)} - e^{i(-\mathbf{k \cdot r}-2\omega t)} \right],$$
+$$\ket{\Psi_{pair}} = \frac{1}{\sqrt{2}} \left[\ket{\hat{\epsilon_{a}}(1)} \ket{\hat{\epsilon_{b}}(2)} - \ket{\hat{\epsilon_{b}}(1)} \ket{\hat{\epsilon_{a}}(2)} \right] \times \left[ e^{i(\mathbf{k \cdot r}-2\omega t)} - e^{i(-\mathbf{k \cdot r}-2\omega t)} \right], \tag{6}$$
 
 where $\mathbf{r} = \mathbf{r_{1}}-\mathbf{r_{2}}$, and $\hat{\epsilon_{a}}$ and $\hat{\epsilon_{b}}$ are orthogonal polarization vectors. The two photons with momenta $\mathbf{k}$ and $-\mathbf{k}$ are denoted with $1$ and $2$. The polarization of both photons remains unknown, until the measurement of the polarization of one of the photons results in the other having perpendicular polarization (i.e., the collapse of the wave function). 
 
 Based on such an entangled wave function, both [Snyder et al. [1948]](https://github.com/PaulHeyes/entanglement-in-geant4/wiki#bibliography) and [Pryce and Ward [1947]](https://github.com/PaulHeyes/entanglement-in-geant4/wiki#bibliography) derived the double differential cross-section for scattered annihilation radiation, yielding
 
-$$\frac{d\sigma^{2}}{d\Omega_{1}d\Omega_{2}} = \frac{k_{1}^{2}k_{2}^{2}\left( \gamma_{1}\gamma_{2}-\gamma_{1}\sin^{2}\theta_{2}-\gamma_{2}\sin^{2}\theta_{1}+2\sin^{2}\theta_{1}\sin^{2}\theta_{2}\sin^{2}\Delta\phi \right)}{4\pi^{2}k_{0}^{4} \left( \frac{40}{9}-3 \log3 \right)^{2}},$$
+$$\frac{d\sigma^{2}}{d\Omega_{1}d\Omega_{2}} = \frac{k_{1}^{2}k_{2}^{2}\left( \gamma_{1}\gamma_{2}-\gamma_{1}\sin^{2}\theta_{2}-\gamma_{2}\sin^{2}\theta_{1}+2\sin^{2}\theta_{1}\sin^{2}\theta_{2}\sin^{2}\Delta\phi \right)}{4\pi^{2}k_{0}^{4} \left( \frac{40}{9}-3 \log3 \right)^{2}}, \tag{7}$$
 
 where $k_{i}$ is the momentum of the scattered photon $i$, $k_{0}$ is the momentum of the incident photon(s), $\gamma_{i} = \frac{k_{i}}{k_{0}}+\frac{k_{0}}{k_{i}}$, and the index $i \in \left\lbrace 1,2 \right\rbrace$ denotes the two annihilation photons.
 
-The asymmetry ratio emerging from equation \ref{eq:doubleDiffCross} is also shown in figure \ref{fig:asymmetryRatios_polVsQE}. The maximum remains at an angle of $\theta = \theta_{1} = \theta_{2} = 82°$, but the effect is larger compared to the results obtained from equation \ref{eq:kleinNishinaPol}, reaching a maximum of 2.84. Equation \ref{eq:doubleDiffCross} predicts an asymmetry ratio of 2.0 for the expreimental setup of [Wu and Shaknov [1950]](https://github.com/PaulHeyes/entanglement-in-geant4/wiki#bibliography) (taking into account geometrical effects), which is within the measurement uncertainty. The differences between different approaches to the angular correlation of scattered annihilation radiation are further discussed in [Bohm and Ahranov [1957]](https://github.com/PaulHeyes/entanglement-in-geant4/wiki#bibliography). 
+The asymmetry ratio emerging from equation 7 is also shown in figure \ref{fig:asymmetryRatios_polVsQE}. The maximum remains at an angle of $\theta = \theta_{1} = \theta_{2} = 82°$, but the effect is larger compared to the results obtained from equation 5, reaching a maximum of 2.84. Equation 7 predicts an asymmetry ratio of 2.0 for the expreimental setup of [Wu and Shaknov [1950]](https://github.com/PaulHeyes/entanglement-in-geant4/wiki#bibliography) (taking into account geometrical effects), which is within the measurement uncertainty. The differences between different approaches to the angular correlation of scattered annihilation radiation are further discussed in [Bohm and Ahranov [1957]](https://github.com/PaulHeyes/entanglement-in-geant4/wiki#bibliography). 
 
 Figure \ref{fig:asymmetryRatioQE} shows the asymmetry ratio as a function of both $\theta_{1}$ and $\theta_{2}$. For different polar scattering angles, i.e., $\theta_{1} \neq \theta_{2}$, $\rho$ remains larger than 1.5 for any angles $\theta_{1}$ and $\theta_{2}$ between roughly 54° and 112°. Assymetry ratios larger than 2 are found for $\theta_{i}$ between 62° and 100°, and larger than 2.5 between 72° and 92°.
 
 IMAGE
 
-Figure \ref{fig:kleinNishinaQE} shows the probability distribution for both scattered photons to have a seperation $\Delta\phi$ in azimuthal angle at identical polar angles, i.e., the normalized equation \ref{eq:doubleDiffCross} for $\theta = \theta_{1} = \theta_{2}$. Scattering at small polar angles is almost an order of magnitude more probable than at polar angles for which the effects of the azimuthal seperation become relevant. Scattering for which $\rho > 1.5$ around $54° < \theta_{i} < 112°$ only makes up approximately 13.4\% of all Compton double-scattering events. 
+Figure \ref{fig:kleinNishinaQE} shows the probability distribution for both scattered photons to have a seperation $\Delta\phi$ in azimuthal angle at identical polar angles, i.e., the normalized equation 7 for $\theta = \theta_{1} = \theta_{2}$. Scattering at small polar angles is almost an order of magnitude more probable than at polar angles for which the effects of the azimuthal seperation become relevant. Scattering for which $\rho > 1.5$ around $54° < \theta_{i} < 112°$ only makes up approximately 13.4\% of all Compton double-scattering events. 
 
 In practice, most detector designs will not yield a high scattering angle resolution. The probabilities calculated for a couple of scattering angle intervals are given in table \ref{tab:dPhiProb}. The probability for obtaining a $\Delta\phi$ of $90° \pm 45°$, $90° \pm 15°$ and $0° \pm 15°$ are given for polar scattering angle intervals of different magnitude centered around 90°. While not explicitly added, the same probabilites apply for $\Delta\phi + 180°$ due to the symmetry of the Klein-Nishina equation. 
 
@@ -108,19 +108,19 @@ A new physics model was created to correctly handle Compton scattering of an ent
 In order to distinguish between ordinary gamma particles, and those correlated to each other, a new particle type _QEgamma_ was defined. Apart from the name, this particle is identical to the standard _gamma_ particle type.
 
 The physics of interest already included in the Geant4 framework are contained in the _EmLivermorePolarizedPhysics_ class, which consists of low-energy electromagnetic models describing the interactions of electrons and photons with matter down to about 250 eV, including models for polarized photons ([GEANT Collaboration [2016]](https://github.com/PaulHeyes/entanglement-in-geant4/wiki#bibliography)). 
-Specifically the Compton-scattering of polarized photons, as in equation \ref{eq:kleinNishinaPol}, is incorporated within this physics class, i.e., _G4LivermorePolarizedComptonModel_. A detailed description can be found in [Depaola, 2003](https://github.com/PaulHeyes/entanglement-in-geant4/wiki#bibliography). Briefly outlined, the workflow of the main method of the class (_SampleSecondaries_) is as follows:
+Specifically the Compton-scattering of polarized photons, as in equation 5, is incorporated within this physics class, i.e., _G4LivermorePolarizedComptonModel_. A detailed description can be found in [Depaola, 2003](https://github.com/PaulHeyes/entanglement-in-geant4/wiki#bibliography). Briefly outlined, the workflow of the main method of the class (_SampleSecondaries_) is as follows:
 
 * Sampling of the energy of the scattered photon (and thereby the polar scattering angle).
-* Sampling of the azimuthal scattering angle following equation \ref{eq:kleinNishinaPol}.
+* Sampling of the azimuthal scattering angle following equation 5.
 * Handling of Doppler broadening of the Compton scattered photon.
 * Resetting the photon's momentum direction, polarization and energy, based on the previous calculations.
 * Generation the scattered electron. 
 
 The physics class created within this work to correctly describe the angular correlation of annihilation photons, further referred to as _QEComptonModel_, is based closely on the class _G4LivermorePolarizedComptonModel_. Within the _QEComptonModel_, a differentiation between the 'first' and 'second' correlated photon is made. This distinction is purely based on which of the particles is tracked first in Geant4. For the first photon, sampling of both scattering angles is done identically to the approach in _G4LivermorePolarizedComptonModel_. 
 
-To correctly handle the second photon, certain information must be passed on, namely the polar and azimuthal scattering angles of the first gamma, $\theta_{1}$ and $\phi_{1}$, and the relationship between the polarization vectors of both annihilation photons. These values are saved in external variables, which must be defined outside the model and are reset to zero before each annihilation. The angles $\theta_{1}$ and $\phi_{1}$ are necessary for the calculation of $\Delta\phi$ using equation \ref{eq:doubleDiffCross}. In Geant4, the frame of reference of a polarized gamma is defined by its momentum direction and polarization vector. In order to convert between the reference frames of the two annihilation photons, the relative orientation of the polarization vector ($\phi_{pol} = \pm \ 90°$) must therefore be known (along with the momentum direction, which is invariably rotated by 180°). 
+To correctly handle the second photon, certain information must be passed on, namely the polar and azimuthal scattering angles of the first gamma, $\theta_{1}$ and $\phi_{1}$, and the relationship between the polarization vectors of both annihilation photons. These values are saved in external variables, which must be defined outside the model and are reset to zero before each annihilation. The angles $\theta_{1}$ and $\phi_{1}$ are necessary for the calculation of $\Delta\phi$ using equation 7. In Geant4, the frame of reference of a polarized gamma is defined by its momentum direction and polarization vector. In order to convert between the reference frames of the two annihilation photons, the relative orientation of the polarization vector ($\phi_{pol} = \pm \ 90°$) must therefore be known (along with the momentum direction, which is invariably rotated by 180°). 
 
-The scattering angles $\theta_{1}$ and $\phi_{1}$ of the first photon are passed to the corresponding external variables. An if statement checks the existence of a polar angle greater zero, allowing for a distinction between first and second gamma. In the case of the statement being true (the scattering angles of the first photon have been sampled), the handling of Compton scattering of the second photon is invoked. Sampling of the energy of the scattered photon, and thereby implicitly the polar scattering angle $\theta_{2}$, remains unchanged. Obtaining the azimuthal angle, incorporating the double differential cross-section (equation \ref{eq:doubleDiffCross}), is done as follows:
+The scattering angles $\theta_{1}$ and $\phi_{1}$ of the first photon are passed to the corresponding external variables. An if statement checks the existence of a polar angle greater zero, allowing for a distinction between first and second gamma. In the case of the statement being true (the scattering angles of the first photon have been sampled), the handling of Compton scattering of the second photon is invoked. Sampling of the energy of the scattered photon, and thereby implicitly the polar scattering angle $\theta_{2}$, remains unchanged. Obtaining the azimuthal angle, incorporating the double differential cross-section (equation 7), is done as follows:
 
 1. Select random numbers $\Delta\phi$ \in (0,2\pi) and $r$ \in (0,1),
 2. calculate $P(\Delta\phi,\theta_{1},\theta_{2})$ using the previously sampled polar angles,
@@ -149,7 +149,7 @@ Two simulations as described were run, once using primaries of the _QEgamma_ par
 
 # 4 Results
 
-Figure \ref{fig:simValid} shows histograms of the simulated $\Delta\phi$ normalized to $\Delta\phi = 0$, obtained using the _QEComptonModel_ and the _G4LivermorePolarizedComptonModel_, respectively, for the case of identical polar scattering angles of 82°. Both simulations consisted of \num{5e4} annihilation events. The analytical distribution, equation \ref{eq:doubleDiffCross} normalized to $\Delta\phi = 0$, is included too. 
+Figure \ref{fig:simValid} shows histograms of the simulated $\Delta\phi$ normalized to $\Delta\phi = 0$, obtained using the _QEComptonModel_ and the _G4LivermorePolarizedComptonModel_, respectively, for the case of identical polar scattering angles of 82°. Both simulations consisted of \num{5e4} annihilation events. The analytical distribution, equation 7 normalized to $\Delta\phi = 0$, is included too. 
 In agreement with the theory introduced in [section 1](https://github.com/PaulHeyes/entanglement-in-geant4/wiki#1-scattering-of-coincident-photons), the _G4LivermorePolarizedComptonModel_ yields a maximal asymmetry ratio of approximately 1.5, while the _QEComptonModel_ yields roughly 2.8.
 
 <img src="https://github.com/PaulHeyes/entanglement-in-geant4/assets/143719605/acaeea06-d4d9-4b8d-bdc5-7d7ec8d93cc3" alt="Figure 7: Number of annihilation photon pairs yielding a difference in azimuthal scattering angle of $\Delta\phi$ in relation to $\Delta\phi = 0$ for polar scattering angles of 82°, simulated using the _QEComptonModel_ (denoted $Sim. \ KN_{QE}$) and the _G4LivermorePolarizedComptonModel_ ($Sim. \ KN_{pol}$), including the theoretical prediction for the quantum entangled case." align="center" width=50% height=50%> 
