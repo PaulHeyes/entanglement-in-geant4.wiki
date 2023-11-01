@@ -27,13 +27,13 @@ The differential cross section is shown in figure \ref{fig:kleinNishina} for pho
 
 Pair theory, as proposed by Dirac in 1930, predicts that a positron-electron annihilation pair have zero net angular momentum. In order to conserve angular momentum, the 511 keV photons that are produced in an annihilation event will have orthogonal linear polarisations, in addition to their opposite momentum.
 
-A photon with definite momentum and polarization is in a pure quantum state and can be described completely in terms of a wavefunction (\citep{harpen2004positronium}),
+A photon with definite momentum and polarization is in a pure quantum state and can be described completely in terms of a wavefunction ([Harpen, 2004](https://github.com/PaulHeyes/entanglement-in-geant4/wiki/Home/_edit#bibliography)),
 
 $$\ket{\Psi} = e^{i(\mathbf{k \cdot r}-\omega t)}\ket{\mathbf{\hat{\mathbf{\epsilon}}}},$$
 
 where $\mathbf{k}$ is the momentum, $\mathbf{r}$ is the position, $\omega$ is the frequency, $t$ is the time and $\mathbf{\hat{\mathbf{\epsilon}}}$ is the polarization vector. 
 
-The Klein-Nishina equation was adapted to account for polarized photons (\cite{heitler1984quantum}), yielding
+The Klein-Nishina equation was adapted to account for polarized photons ([Heitler, 1984](https://github.com/PaulHeyes/entanglement-in-geant4/wiki/Home/_edit#bibliography)), yielding
 
 $$\frac{d\sigma}{d\Omega} = \frac{r_{e}^2}{2} \left( \frac{E_{f}}{E_{i}} \right)^{2} \left[ \frac{E_{f}}{E_{i}} + \frac{E_{i}}{E_{f}} -2\sin^{2} \theta \cos^{2} \phi \right],$$
 
@@ -51,29 +51,29 @@ Figure \ref{fig:asymmetryRatios_polVsQE} shows the asymmetry ratio $\rho = \frac
 
 IMAGE
 
-However, these theoretical predictions do not agree with experimental results. Measurements carried out by \cite{wu1950angular} resulted in an asymmetry ratio of 2.04 +/- 0.08 for a scattering angle of approximately 82°. Note, however, that this ratio does not represent the maximum possible value due to geometrical limitations. 
+However, these theoretical predictions do not agree with experimental results. Measurements carried out by [Wu and Shaknov [1950]](https://github.com/PaulHeyes/entanglement-in-geant4/wiki/Home/_edit#bibliography) resulted in an asymmetry ratio of 2.04 +/- 0.08 for a scattering angle of approximately 82°. Note, however, that this ratio does not represent the maximum possible value due to geometrical limitations. 
 
 ## 1.3 Quantum entanglement of photons
 
-In the previous section the correlation between the azimuthal scattering angles of the two annihilation quanta was calculated describing each photon by a wave function, respectively, with the boundary condition of orthogonal polarization. Such a description is valid for individual photons with known polarization. In the case of an annihilation, however, the polarization of both photons is not known (while the condition of conservation of net angular momentum holds). Thus, the quantum state of the two individual annihilation photons cannot be described independently. They can only correctly be described by a wave function that is a superposition of the states of the individual particles within the quantum entangled system, i.e., (\citep{harpen2004positronium}),
+In the previous section the correlation between the azimuthal scattering angles of the two annihilation quanta was calculated describing each photon by a wave function, respectively, with the boundary condition of orthogonal polarization. Such a description is valid for individual photons with known polarization. In the case of an annihilation, however, the polarization of both photons is not known (while the condition of conservation of net angular momentum holds). Thus, the quantum state of the two individual annihilation photons cannot be described independently. They can only correctly be described by a wave function that is a superposition of the states of the individual particles within the quantum entangled system, i.e., ([Harpen, 2004](https://github.com/PaulHeyes/entanglement-in-geant4/wiki/Home/_edit#bibliography)),
 
 $$\ket{\Psi_{pair}} = \frac{1}{\sqrt{2}} \left[\ket{\hat{\epsilon_{a}}(1)} \ket{\hat{\epsilon_{b}}(2)} - \ket{\hat{\epsilon_{b}}(1)} \ket{\hat{\epsilon_{a}}(2)} \right] \times \left[ e^{i(\mathbf{k \cdot r}-2\omega t)} - e^{i(-\mathbf{k \cdot r}-2\omega t)} \right],$$
 
 where $\mathbf{r} = \mathbf{r_{1}}-\mathbf{r_{2}}$, and $\hat{\epsilon_{a}}$ and $\hat{\epsilon_{b}}$ are orthogonal polarization vectors. The two photons with momenta $\mathbf{k}$ and $-\mathbf{k}$ are denoted with $1$ and $2$. The polarization of both photons remains unknown, until the measurement of the polarization of one of the photons results in the other having perpendicular polarization (i.e., the collapse of the wave function). 
 
-Based on such an entangled wave function, both \cite{snyder1948angular} and \cite{pryce1947angular} derived the double differential cross-section for scattered annihilation radiation, yielding
+Based on such an entangled wave function, both [Snyder et al. [1948]](https://github.com/PaulHeyes/entanglement-in-geant4/wiki/Home/_edit#bibliography) and [Pryce and Ward [1947]](https://github.com/PaulHeyes/entanglement-in-geant4/wiki/Home/_edit#bibliography) derived the double differential cross-section for scattered annihilation radiation, yielding
 
 $$\frac{d\sigma^{2}}{d\Omega_{1}d\Omega_{2}} = \frac{k_{1}^{2}k_{2}^{2}\left( \gamma_{1}\gamma_{2}-\gamma_{1}\sin^{2}\theta_{2}-\gamma_{2}\sin^{2}\theta_{1}+2\sin^{2}\theta_{1}\sin^{2}\theta_{2}\sin^{2}\Delta\phi \right)}{4\pi^{2}k_{0}^{4} \left( \frac{40}{9}-3 \log3 \right)^{2}},$$
 
 where $k_{i}$ is the momentum of the scattered photon $i$, $k_{0}$ is the momentum of the incident photon(s), $\gamma_{i} = \frac{k_{i}}{k_{0}}+\frac{k_{0}}{k_{i}}$, and the index $i \in \left\lbrace 1,2 \right\rbrace$ denotes the two annihilation photons.
 
-The asymmetry ratio emerging from equation \ref{eq:doubleDiffCross} is also shown in figure \ref{fig:asymmetryRatios_polVsQE}. The maximum remains at an angle of $\theta = \theta_{1} = \theta_{2} = 82°$, but the effect is larger compared to the results obtained from equation \ref{eq:kleinNishinaPol}, reaching a maximum of 2.84. Equation \ref{eq:doubleDiffCross} predicts an asymmetry ratio of 2.0 for the expreimental setup of \cite{wu1950angular} (taking into account geometrical effects), which is within the measurement uncertainty. The differences between different approaches to the angular correlation of scattered annihilation radiation are further discussed in \cite{bohm1957discussion}. 
+The asymmetry ratio emerging from equation \ref{eq:doubleDiffCross} is also shown in figure \ref{fig:asymmetryRatios_polVsQE}. The maximum remains at an angle of $\theta = \theta_{1} = \theta_{2} = 82°$, but the effect is larger compared to the results obtained from equation \ref{eq:kleinNishinaPol}, reaching a maximum of 2.84. Equation \ref{eq:doubleDiffCross} predicts an asymmetry ratio of 2.0 for the expreimental setup of [Wu and Shaknov [1950]](https://github.com/PaulHeyes/entanglement-in-geant4/wiki/Home/_edit#bibliography) (taking into account geometrical effects), which is within the measurement uncertainty. The differences between different approaches to the angular correlation of scattered annihilation radiation are further discussed in [Bohm and Ahranov [1957]](https://github.com/PaulHeyes/entanglement-in-geant4/wiki/Home/_edit#bibliography). 
 
-Figure \ref{fig:asymmetryRatioQE} shows the asymmetry ratio as a function of both $\theta_{1}$ and $\theta_{2}$. For different polar scattering angles, i.e. $\theta_{1} \neq \theta_{2}$, $\rho$ remains larger than 1.5 for any angles $\theta_{1}$ and $\theta_{2}$ between roughly 54° and 112°. Assymetry ratios larger than 2 are found for $\theta_{i}$ between 62° and 100°, and larger than 2.5 between 72° and 92°.
+Figure \ref{fig:asymmetryRatioQE} shows the asymmetry ratio as a function of both $\theta_{1}$ and $\theta_{2}$. For different polar scattering angles, i.e., $\theta_{1} \neq \theta_{2}$, $\rho$ remains larger than 1.5 for any angles $\theta_{1}$ and $\theta_{2}$ between roughly 54° and 112°. Assymetry ratios larger than 2 are found for $\theta_{i}$ between 62° and 100°, and larger than 2.5 between 72° and 92°.
 
 IMAGE
 
-Figure \ref{fig:kleinNishinaQE} shows the probability distribution for both scattered photons to have a seperation $\Delta\phi$ in azimuthal angle at identical polar angles, i.e. the normalized equation \ref{eq:doubleDiffCross} for $\theta = \theta_{1} = \theta_{2}$. Scattering at small polar angles is almost an order of magnitude more probable than at polar angles for which the effects of the azimuthal seperation become relevant. Scattering for which $\rho > 1.5$ around $54° < \theta_{i} < 112°$ only makes up approximately 13.4\% of all Compton double-scattering events. 
+Figure \ref{fig:kleinNishinaQE} shows the probability distribution for both scattered photons to have a seperation $\Delta\phi$ in azimuthal angle at identical polar angles, i.e., the normalized equation \ref{eq:doubleDiffCross} for $\theta = \theta_{1} = \theta_{2}$. Scattering at small polar angles is almost an order of magnitude more probable than at polar angles for which the effects of the azimuthal seperation become relevant. Scattering for which $\rho > 1.5$ around $54° < \theta_{i} < 112°$ only makes up approximately 13.4\% of all Compton double-scattering events. 
 
 In practice, most detector designs will not yield a high scattering angle resolution. The probabilities calculated for a couple of scattering angle intervals are given in table \ref{tab:dPhiProb}. The probability for obtaining a $\Delta\phi$ of $90° \pm 45°$, $90° \pm 15°$ and $0° \pm 15°$ are given for polar scattering angle intervals of different magnitude centered around 90°. While not explicitly added, the same probabilites apply for $\Delta\phi + 180°$ due to the symmetry of the Klein-Nishina equation. 
 
@@ -85,7 +85,7 @@ Geant4 (GEometry ANd Tracking) is a platform for simulating the passage of parti
 
 In Geant4 primary and secondary particles are tracked through a user-specified geometry until zero kinetic energy, where the production of secondary particles can be prevented or multiplied by a cut off value in terms of residual range (production cut). The interactions along the particle track are governed by the user-selected physics model, on which the simulation results are consequently strongly dependent. The workflow of Geant4 is outlined in figure \ref{fig:geant4Workflow}. 
 
-<img src="https://github.com/PaulHeyes/entanglement-in-geant4/assets/143719605/e9f2835b-d410-48b6-b4b1-3a8af2e5f866" alt="Figure 5: Diagram of the rough workflow and main classes of the Geant4 toolkit. Image amended from Banerjee [2013]">
+<img src="https://github.com/PaulHeyes/entanglement-in-geant4/assets/143719605/e9f2835b-d410-48b6-b4b1-3a8af2e5f866" alt="Figure 5: Diagram of the rough workflow and main classes of the Geant4 toolkit. Image amended from [Banerjee [2013]](https://github.com/PaulHeyes/entanglement-in-geant4/wiki/Home/_edit#bibliography)">
 
 In Geant4, a single simulation corresponds to a run, consisting of multiple events, during which the physics and detector geometry are not changed. Each event within a run consists of a primary particle and all the consequences due to interactions of this particle, for example changes to the primary particle itself and generation of secondary particles. Each individual particle travelling through the geometry is described by a track, which stores the particle's position and geometrical information. The associated class has further access to static (e.g. mass, charge) and dynamic (e.g. energy, momentum direction, polarization) particle information. The track does not record the particle's past, it only stores the physical quantities of the current instance, which are updated by steps. Steps are the smallest unit describing the particles passage through matter. A step consists of two points, a _PreStepPoint_ and a _PostStepPoint_, from which the delta information may be extracted. 
 
@@ -107,8 +107,8 @@ A new physics model was created to correctly handle Compton scattering of an ent
 ## 3.1 Quantum entangled Compton scattering model
 In order to distinguish between ordinary gamma particles, and those correlated to each other, a new particle type _QEgamma_ was defined. Apart from the name, this particle is identical to the standard _gamma_ particle type.
 
-The physics of interest already included in the Geant4 framework are contained in the _EmLivermorePolarizedPhysics_ class, which consists of low-energy electromagnetic models describing the interactions of electrons and photons with matter down to about 250 eV, including models for polarized photons (\cite{collaboration2016physics}). 
-Specifically the Compton-scattering of polarized photons, as in equation \ref{eq:kleinNishinaPol}, is incorporated within this physics class, i.e., _G4LivermorePolarizedComptonModel_. A detailed description can be found in \citep{depaola2003new}. Briefly outlined, the workflow of the main method of the class (_SampleSecondaries_) is as follows:
+The physics of interest already included in the Geant4 framework are contained in the _EmLivermorePolarizedPhysics_ class, which consists of low-energy electromagnetic models describing the interactions of electrons and photons with matter down to about 250 eV, including models for polarized photons ([GEANT Collaboration [2016]](https://github.com/PaulHeyes/entanglement-in-geant4/wiki/Home/_edit#bibliography)). 
+Specifically the Compton-scattering of polarized photons, as in equation \ref{eq:kleinNishinaPol}, is incorporated within this physics class, i.e., _G4LivermorePolarizedComptonModel_. A detailed description can be found in [Depaola, 2003](https://github.com/PaulHeyes/entanglement-in-geant4/wiki/Home/_edit#bibliography). Briefly outlined, the workflow of the main method of the class (_SampleSecondaries_) is as follows:
 
 * Sampling of the energy of the scattered photon (and thereby the polar scattering angle).
 * Sampling of the azimuthal scattering angle following equation \ref{eq:kleinNishinaPol}.
@@ -179,6 +179,24 @@ Within the implementation here, the _QEgamma_ particles were only associated wit
 One could argue that sampling the azimuthal scattering angle of the first photon using the Klein-Nishina equation is conceptually wrong, since it assumes a known polarization state. The effect of this is only relevant when the initial polarization is held constant, leading to angular distributions which are experimentally not achievable. For a random distribution of polarization vectors, as is the case for any annihilation process, sampling of the azimuthal angles using the Klein-Nishina equation would yield likewise distributions as sampling using a uniform distribution. The only benefit of the sampling method done here was for testing and debugging purposes, and could hence be replaced with a random sampling method for a small improvement in computational efficiency. Assigning a direction of polarization at creation is still necessary for having well defined reference frames, and necessary in the case of other polarization-dependent interactions taking place instead of Compton scattering. 
 
 # Bibliography
+
+[1] S Banerjee. Eee nuclear science symposium and medical imaging conference short course the geant4 simulation toolkit. 2013.
+
+[2] David Bohm and Yakir Aharonov. Discussion of experimental proof for the paradox of einstein, rosen, and podolsky. Physical Review, 108(4):1070, 1957.
+
+[3] GO Depaola. New monte carlo method for compton and rayleigh scattering by polarized gamma rays. Nuclear Instruments and Methods in Physics Research Section A: Accelerators, Spectrometers, Detectors and Associated Equipment, 512(3):619–630, 2003.
+
+[4] GEANT Collaboration. Geant4 physics reference manual. Version: geant4, 10(9), 2016.
+
+[5] Michael D Harpen. Positronium: Review of symmetry, conserved quantities and decay for the radiological physicist. Medical physics, 31(1):57–61, 2004.
+
+[6] Walter Heitler. The quantum theory of radiation. Courier Corporation, 1984.
+
+[7] MHL Pryce and JC Ward. Angular correlation effects with annihilation radiation. Nature, 160(4065):435, 1947.
+
+[8] Hartland S Snyder, Simon Pasternack, and J Hornbostel. Angular correlation of scattered annihilation radiation. Physical Review, 73(5):440, 1948.
+
+[9] Chien-Shiung Wu and Irving Shaknov. The angular correlation of scattered annihilation radiation. Physical Review, 77(1):136, 1950.
 
 **WiP**
 
