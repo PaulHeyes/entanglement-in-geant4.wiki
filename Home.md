@@ -94,14 +94,14 @@ Figure 4 shows the probability distribution for both scattered photons to have a
 
 In practice, most detector designs will not yield a high scattering angle resolution. The probabilities calculated for a couple of scattering angle intervals are given in table 1. The probability for obtaining a $\Delta\phi$ of $90° \pm 45°$, $90° \pm 15°$ and $0° \pm 15°$ are given for polar scattering angle intervals of different magnitude centered around 90°. While not explicitly added, the same probabilites apply for $\Delta\phi + 180°$ due to the symmetry of the Klein-Nishina equation. 
 
-<p align="center">
+
 Table 1: Scattering probability for specific $\theta$ and $\Delta\Phi$ intervals.
 |                       |$P_{\Delta\Phi=90°\pm45°}$|$P_{\Delta\Phi=90°\pm15°}$|$P_{\Delta\Phi=0°\pm15°}$|
 |---                    |---                       |---                       |---                      |                 
 |$30°<\theta_{i}<150°$  |55                        |19                        |14                       |
 |$45°<\theta_{i}<135°$  |58                        |20.5                      |12.5                     |
 |$75°<\theta_{i}<105°$  |63.5                      |23.5                      |10                       |
-</p>
+
 
 
 # 2 Geant4
@@ -151,11 +151,11 @@ To correctly handle the second photon, certain information must be passed on, na
 
 The scattering angles $\theta_{1}$ and $\phi_{1}$ of the first photon are passed to the corresponding external variables. An if statement checks the existence of a polar angle greater zero, allowing for a distinction between first and second gamma. In the case of the statement being true (the scattering angles of the first photon have been sampled), the handling of Compton scattering of the second photon is invoked. Sampling of the energy of the scattered photon, and thereby implicitly the polar scattering angle $\theta_{2}$, remains unchanged. Obtaining the azimuthal angle, incorporating the double differential cross-section (equation 7), is done as follows:
 
-1. Select random numbers $\Delta\phi$ \in (0,2\pi) and $r$ \in (0,1),
+1. Select random numbers $\Delta\phi$ in (0,2\pi) and $r$ in (0,1),
 2. calculate $P(\Delta\phi,\theta_{1},\theta_{2})$ using the previously sampled polar angles,
 3. if $P(\Delta\phi,\theta_{1},\theta_{2}) > r$, accept $\Delta\phi$, otherwise go to step 1.
 
-The acquired $\Delta\phi$ is at random either added or subtracted from $\phi_{1}$, yielding $\phi_{2}$. This is, however, in the reference frame of the first photon. In order to correctly calculate the momentum direction of the scattered photon, the respective coordinates are transformed into the reference frame of the second photon by a rotation around z-axis of $\phi_{pol} = \pm \ 90°$ ( $R_{z}(\phi_{pol})$ ) followed by 180° rotation around x-axis ( $R_{x}(\pi)$ ). This corresponds to a transformation of the azimuthal scattering angle of $\phi_{2}^{\prime} = \phi_{pol} - \phi_{2}$, where \textsuperscript{$\prime$} denotes the reference frame of the second photon. This angle is passed on to the method _SetNewPolarization_, adopted unchanged from the class _G4LivermorePolarizedComptonModel_. Likewise, Doppler broadening and the scattered electron are handled identically to this class. 
+The acquired $\Delta\phi$ is at random either added or subtracted from $\phi_{1}$, yielding $\phi_{2}$. This is, however, in the reference frame of the first photon. In order to correctly calculate the momentum direction of the scattered photon, the respective coordinates are transformed into the reference frame of the second photon by a rotation around z-axis of $\phi_{pol} = \pm \ 90°$ ( $R_{z}(\phi_{pol})$ ) followed by 180° rotation around x-axis ( $R_{x}(\pi)$ ). This corresponds to a transformation of the azimuthal scattering angle of $\phi_{2}^{\prime} = \phi_{pol} - \phi_{2}$, where " $^{\prime}$ " denotes the reference frame of the second photon. This angle is passed on to the method _SetNewPolarization_, adopted unchanged from the class _G4LivermorePolarizedComptonModel_. Likewise, Doppler broadening and the scattered electron are handled identically to this class. 
 
 For both first and second _QEgamma_ particle, the change of energy, direction and polarization is not implemented via the typical method _GetParticleChangeForGamma()_. Instead, the original _QEgamma_ particles are killed, and the scattered photons are created as _G4DynamicParticle_ objects of type _gamma_, with the calculated energy, momentum direction and polarization. As such, they can be further tracked as non-entangled photons.
 
@@ -179,7 +179,7 @@ Two simulations as described were run, once using primaries of the _QEgamma_ par
 
 # 4 Results
 
-Figure 6 shows histograms of the simulated $\Delta\phi$ normalized to $\Delta\phi = 0$, obtained using the _QEComptonModel_ and the _G4LivermorePolarizedComptonModel_, respectively, for the case of identical polar scattering angles of 82°. Both simulations consisted of \num{5e4} annihilation events. The analytical distribution, equation 7 normalized to $\Delta\phi = 0$, is included too. 
+Figure 6 shows histograms of the simulated $\Delta\phi$ normalized to $\Delta\phi = 0$, obtained using the _QEComptonModel_ and the _G4LivermorePolarizedComptonModel_, respectively, for the case of identical polar scattering angles of 82°. Both simulations consisted of 50000 annihilation events. The analytical distribution, equation 7 normalized to $\Delta\phi = 0$, is included too. 
 In agreement with the theory introduced in [section 1](https://github.com/PaulHeyes/entanglement-in-geant4/wiki#1-scattering-of-coincident-photons), the _G4LivermorePolarizedComptonModel_ yields a maximal asymmetry ratio of approximately 1.5, while the _QEComptonModel_ yields roughly 2.8.
 
 <p align="center">
@@ -229,6 +229,4 @@ One could argue that sampling the azimuthal scattering angle of the first photon
 [8] Hartland S Snyder, Simon Pasternack, and J Hornbostel. Angular correlation of scattered annihilation radiation. Physical Review, 73(5):440, 1948.
 
 [9] Chien-Shiung Wu and Irving Shaknov. The angular correlation of scattered annihilation radiation. Physical Review, 77(1):136, 1950.
-
-**WiP**
 
