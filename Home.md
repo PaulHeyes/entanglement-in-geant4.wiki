@@ -1,7 +1,6 @@
 # Abstract
 Photon pairs stemming from an annihilation event which undergo Compton scattering, are correlated in their azimuthal scattering angle. Within the Monte-Carlo framework Geant4 there is no model which takes into account the effects that quantum entanglement of annihilation photons has on Compton scattering. Thus, Geant4 simulations do not yield the theoretically predicted scattering angle correlation. Within this project, a model was developed in Geant4 to describe the Compton scattering of annihilation photon pairs accounting for their entanglement. This model was validated using a simple geometry, yielding a distribution of correlated scattering angles in agreement with the theoretical prediction. 
 
-
 # 1 Scattering of coincident photons
 
 ## 1.1 Compton scattering
@@ -20,13 +19,13 @@ where $\gamma = \frac{E_{i}}{m_{e}c^{2}}$ is the ratio of incident energy of the
 
 $$\frac{d\sigma}{d\Omega} = \frac{r_{e}^2}{2} \frac{1}{\left[ 1+\gamma (1-\cos \theta)  \right]^{2}} \left( 1+\cos^{2} \theta +  \frac{\gamma^{2} (1-\cos \theta)^{2}}{1+\gamma (1-\cos \theta)} \right). \tag{3}$$
 
-The differential cross section is shown in figure \ref{fig:kleinNishina} for photons of 511 keV, i.e., for the case that $\gamma$ equals unity. For unpolarized photons, scattering over the azimuthal angle has unifrom probability. 
+The differential cross section is shown in figure 1 for photons of 511 keV, i.e., for the case that $\gamma$ equals unity. For unpolarized photons, scattering over the azimuthal angle has unifrom probability. 
 
 <p align="center">
 <img src="https://github.com/PaulHeyes/entanglement-in-geant4/assets/143719605/36526008-5468-42ab-8f73-56f46fd7c338" alt="Figure 1: Differential cross section for Compton scattering of 511 keV photons over the scattering angle θ." align="center" width=50% height=50%> 
 </p>
 
-Figure 1: Differential cross section for Compton scattering of 511 keV photons over the scattering angle θ.
+Figure 1: Differential cross section for Compton scattering of 511 keV photons over the scattering angle $\theta$.
 
 
 ## 1.2 Polarization of photons
@@ -45,25 +44,25 @@ $$\frac{d\sigma}{d\Omega} = \frac{r_{e}^2}{2} \left( \frac{E_{f}}{E_{i}} \right)
 
 where $\phi$ is the angle between the plane of scattering and the direction of polarization of the incident photon.
 
-The shape of this cross-section is shown in figure \ref{fig:kleinNishinaPol}. The dependence on the polar scattering angle $\theta$ remains similar to the unpolarized case. However, there is a higher probability for linear polarized photons to scatter at a 90° azimuthal angle with respect to the polarization vector of the incident photon.
+The shape of this cross-section is shown in figure 2. The dependence on the polar scattering angle $\theta$ remains similar to the unpolarized case. However, there is a higher probability for linear polarized photons to scatter at a 90° azimuthal angle with respect to the polarization vector of the incident photon.
 
 <p align="center">
-IMAGE
+<img src="https://github.com/PaulHeyes/entanglement-in-geant4/assets/143719605/74be90cc-c9a2-459b-b0e3-db02100e39bc" alt="(a) Differential cross section for Compton scattered polarized photons of 511 keV" align="top" width=45% height=45%><img src="https://github.com/PaulHeyes/entanglement-in-geant4/assets/143719605/1140656c-6696-461f-ad59-c4939a37a6e7" alt="(b) Differential cross section for Compton scattered polarized photons of 511 keV as a function of azimuthal angle, for select polar scattering angles." align="top" width=45% height=45%>
 </p>
 
-Figure 2:
+Figure 2: Differential cross section for Compton scattered polarized photons of 511 keV as a function of the polar and azimuthal scatterings angles $\theta$ and $\phi$.
 
 This dependency on polarization is valid for a single photon with linear polarization. In itself, this result is not very useful considering an incident photon with a random direction of polarization, which results in a likewise random azimuthal angle. However, due to the correlated polarization between the two annihilation photons, the azimuthal scattering angles also exhibit a correlation. 
 
 Considering the intitial 90° seperation between the polarisation of the two annihilation photons, and the fact that scattering most likely occurs at an azimuthal angle of $\phi = \pm \ 90°$, the most likely seperation in azimuthal scattering angle between the two scattered annihilation photons, is also $\Delta \phi = \phi_{1} - \phi_{2} = \pm \ 90°$. 
 
-Figure \ref{fig:asymmetryRatios_polVsQE} shows the asymmetry ratio $\rho = \frac{N_{\Delta\phi=\pi/2}}{N_{\Delta\phi=0}}$, the ratio between coincidences scattered with 90° seperation and 0° separation in the azimuthal angle of the scattered annihilation photons. $\rho$ is plotted with respect to the polar angle $\theta = \theta_{1} = \theta_{2}$, for the case that both photons are scattered under the same polar angle. The maximal asymmetry ratio of $\rho = 1.63$ is found at a polar angle of $\theta = 82°$.
+Figure 3a shows the asymmetry ratio $\rho = \frac{N_{\Delta\phi=\pi/2}}{N_{\Delta\phi=0}}$, the ratio between coincidences scattered with 90° seperation and 0° separation in the azimuthal angle of the scattered annihilation photons. $\rho$ is plotted with respect to the polar angle $\theta = \theta_{1} = \theta_{2}$, for the case that both photons are scattered under the same polar angle. The maximal asymmetry ratio of $\rho = 1.63$ is found at a polar angle of $\theta = 82°$.
 
 <p align="center">
-IMAGE
+<img src="https://github.com/PaulHeyes/entanglement-in-geant4/assets/143719605/f07efcec-76da-43c2-8311-53247f328639" alt="(a) Asymmetry ratios over the polar scattering angle $\theta$, calculated from the polarized Klein-Nishina equation ($\rho_{pol}$) and derived from a quantum-entangled wave function of both photons ($\rho_{QE}$), respectively." align="top" width=45% height=45%><img src="https://github.com/PaulHeyes/entanglement-in-geant4/assets/143719605/9fee7439-889b-4c79-99e1-a8289d822d79" alt="(b) Asymmetry ratio $\rho_{QE}$ as a function of both polar scattering angles $\theta_{1}$ and $\theta_{2}$." align="top" width=45% height=45%>
 </p>
 
-Figure 3:
+Figure 3: (a) Asymmetry ratios over the polar scattering angle $\theta$, calculated from the polarized Klein-Nishina equation ($\rho_{pol}$) and derived from a quantum-entangled wave function of both photons ($\rho_{QE}$), respectively. (b) Asymmetry ratio $\rho_{QE}$ as a function of both polar scattering angles $\theta_{1}$ and $\theta_{2}$.
 
 However, these theoretical predictions do not agree with experimental results. Measurements carried out by [Wu and Shaknov [1950]](https://github.com/PaulHeyes/entanglement-in-geant4/wiki#bibliography) resulted in an asymmetry ratio of 2.04 +/- 0.08 for a scattering angle of approximately 82°. Note, however, that this ratio does not represent the maximum possible value due to geometrical limitations. 
 
@@ -81,17 +80,17 @@ $$\frac{d\sigma^{2}}{d\Omega_{1}d\Omega_{2}} = \frac{k_{1}^{2}k_{2}^{2}\left( \g
 
 where $k_{i}$ is the momentum of the scattered photon $i$, $k_{0}$ is the momentum of the incident photon(s), $\gamma_{i} = \frac{k_{i}}{k_{0}}+\frac{k_{0}}{k_{i}}$, and the index $i \in \left\lbrace 1,2 \right\rbrace$ denotes the two annihilation photons.
 
-The asymmetry ratio emerging from equation 7 is also shown in figure \ref{fig:asymmetryRatios_polVsQE}. The maximum remains at an angle of $\theta = \theta_{1} = \theta_{2} = 82°$, but the effect is larger compared to the results obtained from equation 5, reaching a maximum of 2.84. Equation 7 predicts an asymmetry ratio of 2.0 for the expreimental setup of [Wu and Shaknov [1950]](https://github.com/PaulHeyes/entanglement-in-geant4/wiki#bibliography) (taking into account geometrical effects), which is within the measurement uncertainty. The differences between different approaches to the angular correlation of scattered annihilation radiation are further discussed in [Bohm and Ahranov [1957]](https://github.com/PaulHeyes/entanglement-in-geant4/wiki#bibliography). 
+The asymmetry ratio emerging from equation 7 is also shown in figure 3a. The maximum remains at an angle of $\theta = \theta_{1} = \theta_{2} = 82°$, but the effect is larger compared to the results obtained from equation 5, reaching a maximum of 2.84. Equation 7 predicts an asymmetry ratio of 2.0 for the experimental setup of [Wu and Shaknov [1950]](https://github.com/PaulHeyes/entanglement-in-geant4/wiki#bibliography) (taking into account geometrical effects), which is within the measurement uncertainty. The differences between different approaches to the angular correlation of scattered annihilation radiation are further discussed in [Bohm and Ahranov [1957]](https://github.com/PaulHeyes/entanglement-in-geant4/wiki#bibliography). 
 
-Figure \ref{fig:asymmetryRatioQE} shows the asymmetry ratio as a function of both $\theta_{1}$ and $\theta_{2}$. For different polar scattering angles, i.e., $\theta_{1} \neq \theta_{2}$, $\rho$ remains larger than 1.5 for any angles $\theta_{1}$ and $\theta_{2}$ between roughly 54° and 112°. Assymetry ratios larger than 2 are found for $\theta_{i}$ between 62° and 100°, and larger than 2.5 between 72° and 92°.
+Figure 3b shows the asymmetry ratio as a function of both $\theta_{1}$ and $\theta_{2}$. For different polar scattering angles, i.e., $\theta_{1} \neq \theta_{2}$, $\rho$ remains larger than 1.5 for any angles $\theta_{1}$ and $\theta_{2}$ between roughly 54° and 112°. Assymetry ratios larger than 2 are found for $\theta_{i}$ between 62° and 100°, and larger than 2.5 between 72° and 92°.
 
 <p align="center">
-IMAGE
+<img src="https://github.com/PaulHeyes/entanglement-in-geant4/assets/143719605/8dacf915-8e43-42a1-9858-4f01600984a5" alt="(a)" align="top" width=45% height=45%><img src="https://github.com/PaulHeyes/entanglement-in-geant4/assets/143719605/f47b3459-c4e8-4305-92fe-95b7a9af7de8" alt="(b)" align="top" width=45% height=45%>
 </p>
 
-Figure 4:
+Figure 4: Normalized probability distribution for Compton scattering of both quantum-entangled annihilation photons under identical polar angles.
 
-Figure \ref{fig:kleinNishinaQE} shows the probability distribution for both scattered photons to have a seperation $\Delta\phi$ in azimuthal angle at identical polar angles, i.e., the normalized equation 7 for $\theta = \theta_{1} = \theta_{2}$. Scattering at small polar angles is almost an order of magnitude more probable than at polar angles for which the effects of the azimuthal seperation become relevant. Scattering for which $\rho > 1.5$ around $54° < \theta_{i} < 112°$ only makes up approximately 13.4\% of all Compton double-scattering events. 
+Figure 4 shows the probability distribution for both scattered photons to have a seperation $\Delta\phi$ in azimuthal angle at identical polar angles, i.e., the normalized equation 7 for $\theta = \theta_{1} = \theta_{2}$. Scattering at small polar angles is almost an order of magnitude more probable than at polar angles for which the effects of the azimuthal seperation become relevant. Scattering for which $\rho > 1.5$ around $54° < \theta_{i} < 112°$ only makes up approximately 13.4\% of all Compton double-scattering events. 
 
 In practice, most detector designs will not yield a high scattering angle resolution. The probabilities calculated for a couple of scattering angle intervals are given in table 1. The probability for obtaining a $\Delta\phi$ of $90° \pm 45°$, $90° \pm 15°$ and $0° \pm 15°$ are given for polar scattering angle intervals of different magnitude centered around 90°. While not explicitly added, the same probabilites apply for $\Delta\phi + 180°$ due to the symmetry of the Klein-Nishina equation. 
 
@@ -109,7 +108,7 @@ Table 1: Scattering probability for specific $\theta$ and $\Delta\Phi$ intervals
 
 Geant4 (GEometry ANd Tracking) is a platform for simulating the passage of particles through matter using Monte Carlo (MC) methods. MC methods describe the numerical solution of an underlying problem by random sampling over a large number of repititions. Originally developed for high energy physics, the applications of Geant4 include accelerator, nuclear, space and medical physics. 
 
-In Geant4 primary and secondary particles are tracked through a user-specified geometry until zero kinetic energy, where the production of secondary particles can be prevented or multiplied by a cut off value in terms of residual range (production cut). The interactions along the particle track are governed by the user-selected physics model, on which the simulation results are consequently strongly dependent. The workflow of Geant4 is outlined in figure \ref{fig:geant4Workflow}. 
+In Geant4 primary and secondary particles are tracked through a user-specified geometry until zero kinetic energy, where the production of secondary particles can be prevented or multiplied by a cut off value in terms of residual range (production cut). The interactions along the particle track are governed by the user-selected physics model, on which the simulation results are consequently strongly dependent. The workflow of Geant4 is outlined in figure 5. 
 
 <p align="center">
 <img src="https://github.com/PaulHeyes/entanglement-in-geant4/assets/143719605/e9f2835b-d410-48b6-b4b1-3a8af2e5f866" alt="Figure 5: Diagram of the rough workflow and main classes of the Geant4 toolkit. Image amended from [Banerjee [2013]](https://github.com/PaulHeyes/entanglement-in-geant4/wiki#bibliography)">
@@ -180,7 +179,7 @@ Two simulations as described were run, once using primaries of the _QEgamma_ par
 
 # 4 Results
 
-Figure \ref{fig:simValid} shows histograms of the simulated $\Delta\phi$ normalized to $\Delta\phi = 0$, obtained using the _QEComptonModel_ and the _G4LivermorePolarizedComptonModel_, respectively, for the case of identical polar scattering angles of 82°. Both simulations consisted of \num{5e4} annihilation events. The analytical distribution, equation 7 normalized to $\Delta\phi = 0$, is included too. 
+Figure 6 shows histograms of the simulated $\Delta\phi$ normalized to $\Delta\phi = 0$, obtained using the _QEComptonModel_ and the _G4LivermorePolarizedComptonModel_, respectively, for the case of identical polar scattering angles of 82°. Both simulations consisted of \num{5e4} annihilation events. The analytical distribution, equation 7 normalized to $\Delta\phi = 0$, is included too. 
 In agreement with the theory introduced in [section 1](https://github.com/PaulHeyes/entanglement-in-geant4/wiki#1-scattering-of-coincident-photons), the _G4LivermorePolarizedComptonModel_ yields a maximal asymmetry ratio of approximately 1.5, while the _QEComptonModel_ yields roughly 2.8.
 
 <p align="center">
@@ -189,7 +188,7 @@ In agreement with the theory introduced in [section 1](https://github.com/PaulHe
 
 Figure 6: Number of annihilation photon pairs yielding a difference in azimuthal scattering angle of $\Delta\phi$ in relation to $\Delta\phi = 0$ for polar scattering angles of 82°, simulated using the _QEComptonModel_ (denoted $Sim. \ KN_{QE}$) and the _G4LivermorePolarizedComptonModel_ ($Sim. \ KN_{pol}$), including the theoretical prediction for the quantum entangled case.</figcaption>
 
-In figure \ref{fig:simValid2} $\Delta\phi$ normalized to $\Delta\phi = 0$, simulated using the _QEComptonModel_ and calculated analytically, is shown for various polar scattering angle scenarious. The MC simulation meets the theoretical prediction to a satisfactory degree for all tested angles, for the cases of $\theta_{1} = \theta_{2}$ and $\theta_{1} \neq \theta_{2}$. 
+In figure 7 $\Delta\phi$ normalized to $\Delta\phi = 0$, simulated using the _QEComptonModel_ and calculated analytically, is shown for various polar scattering angle scenarious. The MC simulation meets the theoretical prediction to a satisfactory degree for all tested angles, for the cases of $\theta_{1} = \theta_{2}$ and $\theta_{1} \neq \theta_{2}$. 
 
 <p align="center">
 <img src="https://github.com/PaulHeyes/entanglement-in-geant4/assets/143719605/7219f761-0dbc-416f-86df-c1f50fe3d537" alt="Figure 7: Number of annihilation photon pairs yielding a difference in azimuthal scattering angle of $\Delta\phi$ in relation to $\Delta\phi = 0$ for different polar scattering angles simulated using the _QEComptonModel_, including the theoretical prediction." align="center" width=50% height=50%>
