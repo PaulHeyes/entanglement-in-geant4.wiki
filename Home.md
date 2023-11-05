@@ -151,7 +151,7 @@ To correctly handle the second photon, certain information must be passed on, na
 
 The scattering angles $\theta_{1}$ and $\phi_{1}$ of the first photon are passed to the corresponding external variables. An if statement checks the existence of a polar angle greater zero, allowing for a distinction between first and second gamma. In the case of the statement being true (the scattering angles of the first photon have been sampled), the handling of Compton scattering of the second photon is invoked. Sampling of the energy of the scattered photon, and thereby implicitly the polar scattering angle $\theta_{2}$, remains unchanged. Obtaining the azimuthal angle, incorporating the double differential cross-section (equation 7), is done as follows:
 
-1. Select random numbers $\Delta\phi$ in (0,2\pi) and $r$ in (0,1),
+1. Select random numbers $\Delta\phi$ in (0,2 $\pi$) and $r$ in (0,1),
 2. calculate $P(\Delta\phi,\theta_{1},\theta_{2})$ using the previously sampled polar angles,
 3. if $P(\Delta\phi,\theta_{1},\theta_{2}) > r$, accept $\Delta\phi$, otherwise go to step 1.
 
